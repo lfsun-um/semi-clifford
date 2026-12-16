@@ -1,0 +1,114 @@
+Linux verification with SageMath 10.10
+=====================================
+All three source notebooks executed in fresh in-process SageMath kernels.
+The Jupyter server opened all three via its contents API before and after
+a restart and advertised the SageMath kernel on both runs.
+
+The managed Linux workspace denied the kernel's ZeroMQ socket operations,
+so out-of-process nbconvert execution could not be verified here. Windows,
+WSL2 provisioning and Windows-browser localhost access were not tested.
+On Windows, Setup-Windows.ps1 invokes nbconvert and records its own log.
+
+Section3_Membership_Test.ipynb
+SageMath 10.10
+Finite Field of size 3
+1
+Dense tensor products, adjoints and Weyl phases verified.
+identity                   accepted 0.028397 s
+Pauli                      accepted 0.025587 s
+Clifford Fourier           accepted 0.026266 s
+cubic x1^2 x2              accepted 0.026468 s
+Clifford-modified cubic    accepted 0.030215 s
+single-state sign          rejected 0.007697 s
+basis-state transposition  rejected 0.007238 s
+Notebook code wall time: 0.518853 s
+Section4_Symplectic_Data.ipynb
+identity
+  1. S rows=[(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)]  q=(1, 0, 0, 0)  r=(0, 0, 1, 0)
+  2. S rows=[(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)]  q=(0, 1, 0, 0)  r=(0, 0, 0, 1)
+  3. S rows=[(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)]  q=(0, 0, 1, 0)  r=(2, 0, 0, 0)
+  4. S rows=[(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)]  q=(0, 0, 0, 1)  r=(0, 2, 0, 0)
+  extraction and checks: 0.080262 s
+Pauli
+  1. S rows=[(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)]  q=(1, 0, 0, 0)  r=(0, 0, 1, 0)
+  2. S rows=[(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)]  q=(0, 1, 0, 0)  r=(0, 0, 0, 1)
+  3. S rows=[(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)]  q=(0, 0, 1, 0)  r=(2, 0, 0, 0)
+  4. S rows=[(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)]  q=(0, 0, 0, 1)  r=(0, 2, 0, 0)
+  extraction and checks: 0.080286 s
+Clifford Fourier
+  1. S rows=[(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)]  q=(0, 0, 2, 0)  r=(1, 0, 0, 0)
+  2. S rows=[(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)]  q=(0, 1, 0, 0)  r=(0, 0, 0, 1)
+  3. S rows=[(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)]  q=(1, 0, 0, 0)  r=(0, 0, 1, 0)
+  4. S rows=[(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)]  q=(0, 0, 0, 1)  r=(0, 2, 0, 0)
+  extraction and checks: 0.079224 s
+cubic x1^2 x2
+  1. S rows=[(1, 0, 0, 0), (0, 1, 0, 0), (0, 1, 1, 0), (1, 0, 0, 1)]  q=(1, 0, 0, 2)  r=(0, 2, 1, 0)
+  2. S rows=[(1, 0, 0, 0), (0, 1, 0, 0), (1, 0, 1, 0), (0, 0, 0, 1)]  q=(0, 1, 0, 0)  r=(0, 0, 0, 1)
+  3. S rows=[(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)]  q=(0, 0, 1, 0)  r=(2, 0, 0, 0)
+  4. S rows=[(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)]  q=(0, 0, 0, 1)  r=(0, 2, 0, 0)
+  extraction and checks: 0.080988 s
+Clifford-modified cubic
+  1. S rows=[(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)]  q=(2, 0, 0, 0)  r=(0, 0, 2, 0)
+  2. S rows=[(1, 0, 2, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)]  q=(0, 1, 0, 0)  r=(0, 0, 0, 1)
+  3. S rows=[(1, 1, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 2, 1)]  q=(0, 0, 2, 2)  r=(1, 2, 0, 0)
+  4. S rows=[(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)]  q=(0, 0, 0, 1)  r=(0, 2, 0, 0)
+  extraction and checks: 0.081025 s
+identity: all 81 reconstructed pairs verified in 0.739792 s
+Pauli: all 81 reconstructed pairs verified in 0.735363 s
+Clifford Fourier: all 81 reconstructed pairs verified in 0.770134 s
+cubic x1^2 x2: all 81 reconstructed pairs verified in 0.725725 s
+Clifford-modified cubic: all 81 reconstructed pairs verified in 0.742908 s
+Notebook code wall time: 4.591476 s
+Section5_Symplectic_Kernel.ipynb
+identity: dim K=4, dim K^perp=0, coisotropic=True, filtration dimensions=[4, 4, 4, 4]
+  K basis=[
+(1, 0, 0, 0),
+(0, 1, 0, 0),
+(0, 0, 1, 0),
+(0, 0, 0, 1)
+]; K^perp basis=[
+
+]
+  exhaustive=0.001730 s; filtration=0.015171 s
+Pauli: dim K=4, dim K^perp=0, coisotropic=True, filtration dimensions=[4, 4, 4, 4]
+  K basis=[
+(1, 0, 0, 0),
+(0, 1, 0, 0),
+(0, 0, 1, 0),
+(0, 0, 0, 1)
+]; K^perp basis=[
+
+]
+  exhaustive=0.001328 s; filtration=0.009159 s
+Clifford Fourier: dim K=4, dim K^perp=0, coisotropic=True, filtration dimensions=[4, 4, 4, 4]
+  K basis=[
+(1, 0, 0, 0),
+(0, 1, 0, 0),
+(0, 0, 1, 0),
+(0, 0, 0, 1)
+]; K^perp basis=[
+
+]
+  exhaustive=0.000990 s; filtration=0.008686 s
+cubic x1^2 x2: dim K=2, dim K^perp=2, coisotropic=True, filtration dimensions=[4, 3, 3, 2]
+  K basis=[
+(0, 0, 1, 0),
+(0, 0, 0, 1)
+]; K^perp basis=[
+(0, 0, 1, 0),
+(0, 0, 0, 1)
+]
+  exhaustive=0.000729 s; filtration=0.009893 s
+Clifford-modified cubic: dim K=2, dim K^perp=2, coisotropic=True, filtration dimensions=[4, 3, 3, 2]
+  K basis=[
+(1, 0, 0, 0),
+(0, 0, 0, 1)
+]; K^perp basis=[
+(1, 0, 0, 0),
+(0, 0, 0, 1)
+]
+  exhaustive=0.000644 s; filtration=0.007018 s
+single-state sign: outside C^(3); recognition skipped
+basis-state transposition: outside C^(3); recognition skipped
+Non-coisotropic subspace control passed.
+Notebook code wall time: 0.541093 s
